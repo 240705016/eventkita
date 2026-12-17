@@ -61,4 +61,20 @@ class WorkshopController extends Controller
 
         return view('workshops.edit', compact('workshop', 'categories'));
     }
+
+    public function destroy(Workshop $workshop)
+{
+    // Cek apakah workshop memiliki riwayat pendaftaran
+    if ($workshop->registrations()->exists()) {
+        return redirect()
+            ->route('workshops.index')
+            ->with('error', 'Workshop tidak dapat dihapus karena memiliki riwayat pendaftaran.');
+    }
+
+    $workshop->delete();
+
+    return redirect()
+        ->route('workshops.index')
+        ->with('success', 'Workshop berhasil dihapus.');
+}
 }
